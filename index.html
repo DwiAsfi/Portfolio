@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Portofolio</title>
+        <style>
+        :root{
+        --ink:#24324b;--muted:#65738a;--blue:#5274d9;--blue-dark:#3657bd;
+        --bg:#f7f8ff;--white:#fff;--lav:#eeebff;--mint:#e1f5ef;--peach:#fff0e7;
+        --line:#e4e8f3;--shadow:0 16px 40px rgba(47,67,115,.08);--radius:24px;
+        }
+        *{box-sizing:border-box}
+        html{scroll-behavior:smooth;scroll-padding-top:90px}
+        body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+        a{color:inherit}
+        nav{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+        .nav,.wrap{max-width:1100px;margin:auto;padding:0 24px}
+        .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:70px;flex-wrap:wrap}
+        .brand{font-weight:800;letter-spacing:-1px;text-decoration:none;font-size:22px}
+        .brand span{color:var(--blue)}
+        .links{display:flex;gap:16px;flex-wrap:wrap}
+        .links a{text-decoration:none;font-size:14px;color:var(--muted)}
+        a:hover{color:var(--blue)}
+        .hero{padding:76px 0 65px;display:grid;grid-template-columns:1.2fr .8fr;gap:46px;align-items:center}
+        .kicker,.section-kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+        .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:var(--lav);color:#5b519b;font-size:12px;font-weight:750}
+        h1,h2,h3{line-height:1.2;letter-spacing:-.04em}
+        h1{font-size:clamp(42px,6.4vw,70px);margin:18px 0 10px}
+        h2{font-size:clamp(30px,4vw,43px);margin:8px 0 24px}
+        h3{font-size:21px;margin:0 0 10px}
+        p{margin:0 0 14px}
+        .lead{font-size:18px;color:var(--muted);max-width:650px}
+        .hero-role{font-size:19px;font-weight:800;color:var(--blue-dark);margin-bottom:14px}
+        .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+        .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:13px;background:var(--blue);color:white;text-decoration:none;font-weight:750;font-size:14px;box-shadow:0 7px 18px #5274d933}
+        .btn:hover{background:var(--blue-dark)}
+        .btn.secondary{background:white;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+        .hero-art{min-height:330px;border-radius:36px;background:linear-gradient(145deg,#e4eaff,#f0eaff 58%,#e3f5ef);display:grid;place-items:center;position:relative;overflow:hidden}
+        .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#fff8}
+        .hero-art:before{width:180px;height:180px;right:-45px;top:-45px}
+        .hero-art:after{width:120px;height:120px;left:-35px;bottom:-35px}
+        .hero-art svg{width:min(90%,390px);position:relative;z-index:1}
+        section{padding:56px 0}
+        .section-head{margin-bottom:24px}
+        .section-intro{color:var(--muted);max-width: 100%; width: 100%;}
+        .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+        .about-card{padding:30px}
+        .about-card p:last-child{margin-bottom:0}
+        .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}
+        .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+        .stat strong{display:block;color:var(--blue-dark);font-size:14px}
+        .stat span{font-size:12px;color:var(--muted)}
+        .timeline{border-left:2px solid #cbd6fb;margin-left:8px;padding-left:25px}
+        .entry{position:relative;margin:0 0 30px}
+        .entry:last-child{margin-bottom:0}
+        .entry:before{content:"";position:absolute;left:-33px;top:7px;width:13px;height:13px;border:3px solid var(--white);border-radius:50%;background:var(--blue);box-shadow:0 0 0 2px #cbd6fb}
+        .meta{font-size:13px;color:var(--muted);font-weight:650;margin-bottom:12px}
+        ul{padding-left:20px;margin:9px 0 0}
+        li{padding-left:3px;margin:7px 0}
+        .skill-grid,.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+        .skill-card h3{display:flex;align-items:center;gap:10px}
+        .icon-box{width:34px;height:34px;border-radius:11px;display:inline-grid;place-items:center;background:var(--lav);color:#665ab4;font-size:17px}
+        .skill-card:nth-child(2) .icon-box{background:var(--mint);color:#367e6c}
+        .skill-card:nth-child(3) .icon-box{background:var(--peach);color:#a66a48}
+        .skill-card:nth-child(4) .icon-box{background:#eaf0ff;color:#5274d9}
+        .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+        .tag{display:inline-flex;padding:6px 11px;border-radius:99px;background:var(--lav);font-size:12px;font-weight:650;color:#51498c}
+        .tag.mint{background:var(--mint);color:#367665}
+        .tag.peach{background:var(--peach);color:#946044}
+        .project-card{display:flex;flex-direction:column;min-height:100%}
+        .project-type{font-size:11px;font-weight:850;letter-spacing:1.6px;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+        .project-card p{color:var(--muted)}
+        .code-sample{background:#202b42;color:#eaf0ff;border-radius:16px;padding:17px 18px;margin:12px 0 15px;overflow:auto;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+        .code-sample .kw{color:#b8c8ff}.code-sample .fn{color:#a9e6d5}.code-sample .str{color:#ffd2ae}
+        .project-note{font-size:12px;color:var(--muted);margin-top:auto}
+        .project-card--wide{grid-column:1 / -1}
+        .project-gallery--wide{height:340px;margin:18px 0 16px;background:#fff}
+        .project-gallery--wide .project-shot{height:68%;width:25%;top:16%}
+        .project-gallery--wide .project-shot.gallery-left{left:2%;top:22%;z-index:2;transform:rotate(-7deg)}
+        .project-gallery--wide .project-shot.gallery-left-mid{left:18%;top:11%;z-index:3;transform:rotate(-3deg)}
+        .project-gallery--wide .project-shot.gallery-center{left:35%;top:3%;width:30%;height:88%;z-index:5;transform:none}
+        .project-gallery--wide .project-shot.gallery-right-mid{right:18%;top:11%;z-index:2;transform:rotate(3deg)}
+        .project-gallery--wide .project-shot.gallery-right{right:2%;top:22%;z-index:1;transform:rotate(7deg)}
+        @media(max-width:760px){
+            .project-card--wide{grid-column:1 / -1}
+            .project-gallery--wide{height:260px}
+            .project-gallery--wide .project-shot{height:62%;width:28%;top:19%}
+            .project-gallery--wide .project-shot.gallery-left{left:0;top:25%;z-index:2}
+            .project-gallery--wide .project-shot.gallery-left-mid{left:17%;top:13%;z-index:3}
+            .project-gallery--wide .project-shot.gallery-center{left:34%;top:5%;width:32%;height:86%}
+            .project-gallery--wide .project-shot.gallery-right-mid{right:17%;top:13%;z-index:2}
+            .project-gallery--wide .project-shot.gallery-right{right:0;top:25%;z-index:1}
+        }
+        .project-image-placeholder{min-height:190px;border:2px dashed #b9c4df;border-radius:19px;background:#f2f4ff;display:grid;place-items:center;text-align:center;padding:20px;margin:8px 0 10px;color:var(--muted);font-size:14px}
+        .project-gallery{
+            position:relative;
+            height:285px;
+            margin:12px 0 16px;
+            overflow:hidden;
+            isolation:isolate;
+            border-radius:19px;
+            background:white;
+        }
+        .project-shot{
+            position:absolute;
+            display:block;
+            padding:5px;
+            background:#fff;
+            border:1px solid #e4e8f3;
+            border-radius:11px;
+            box-shadow:0 12px 28px rgba(37,50,75,.18);
+            overflow:hidden;
+        }
+        .project-shot img{
+            display:block;
+            width:100%;
+            height:100%;
+            object-fit:contain;
+            border-radius:6px;
+        }
+        .project-shot.login{
+            z-index:1;
+            width:43%;
+            height:61%;
+            left:1%;
+            top:21%;
+            transform:rotate(-5deg);
+        }
+        .project-shot.eoq{
+            z-index:2;
+            width:43%;
+            height:65%;
+            right:1%;
+            top:19%;
+            transform:rotate(5deg);
+        }
+        .project-shot.dashboard{
+            z-index:3;
+            width:65%;
+            height:88%;
+            left:17.5%;
+            top:5%;
+        }
+        @media(max-width:760px){
+            .project-gallery{height:235px}
+            .project-shot.login{width:47%;height:57%;left:-3%;top:24%}
+            .project-shot.eoq{width:47%;height:59%;right:-3%;top:22%}
+            .project-shot.dashboard{width:70%;height:84%;left:15%;top:7%}
+        }
+        .supporting{background:linear-gradient(120deg,#f0efff,#eef9f5);border:1px solid var(--line);border-radius:22px;padding:24px;margin-top:18px}
+        .education{display:flex;gap:18px;align-items:flex-start}
+        .edu-icon{flex:0 0 48px;height:48px;border-radius:15px;background:var(--mint);display:grid;place-items:center;font-size:22px}
+        .edu-meta{color:var(--muted);font-size:14px}
+        .contact{background:#253451;color:white;border-radius:30px;padding:36px;position:relative;overflow:hidden}
+        .contact:after{content:"✦";position:absolute;right:35px;top:20px;font-size:90px;color:#ffffff12}
+        .contact .section-kicker{color:#b9c9ff}
+        .contact p{color:#d7dfef}
+        .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+        .contact-links a{color:white;text-decoration:none;border:1px solid #ffffff38;padding:10px 14px;border-radius:12px;font-size:13px}
+        .contact-links a:hover{background:#ffffff18}
+        footer{text-align:center;color:var(--muted);font-size:12px;padding:30px 15px}
+        .small-note{font-size:12px;color:var(--muted)}
+        @media(max-width:760px){
+        .nav-inner{padding:12px 0;align-items:flex-start;flex-direction:column}
+        .nav-links{gap:13px}
+        .hero{grid-template-columns:1fr;padding:48px 0 35px;gap:28px}
+        .hero-art{min-height:240px}
+        .skill-grid,.project-grid{grid-template-columns:1fr}
+        .stats{grid-template-columns:1fr}
+        section{padding:42px 0}
+        .card{padding:22px}
+        .contact{padding:27px}
+        }
+        @media print{
+        nav,.actions{display:none}
+        body{background:white}
+        .card{box-shadow:none;break-inside:avoid}
+        section{padding:25px 0}
+        }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="nav">
+                <a class="brand" href="#home">IT<span>Portfolio.</span></a>
+                <div class="links">
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#work">Projects</a>
+                    <a href="#education">Education</a>
+                    <a href="#contact">Contact</a>
+                </div>
+            </div>
+        </nav>
+        <main class="wrap">
+            <section id="home" class="hero">
+                <div>
+                    <span class="pill">✦ PROFESSIONAL PORTFOLIO</span>
+                    <h1>Dwi Asfi Fajrin</h1>
+                    <div class="hero-role">IT Helpdesk | IT Service Management</div>
+                    <p class="lead">Berfokus pada pengelolaan layanan IT, penanganan incident dan work order, koordinasi eskalasi, serta pengolahan data menggunakan SQL.</p>
+                        <a class="btn" href="#projects">Explore Projects ↗</a>
+                        <a class="btn secondary" href="#contact"> Contact Me</a>
+                </div>
+                <div class="art" aria-label="Ilustrasi laptop dengan simbol layanan IT">
+                    <svg viewBox="0 0 360 290" role="img">
+                        <circle cx="285" cy="53" r="23" fill="#ffdcad"/>
+                        <path d="M48 72l5 11 12 3-12 5-5 12-4-12-12-5 12-3z" fill="#8299ec"/>
+                        <rect x="50" y="76" width="260" height="155" rx="18" fill="#263c68"/>
+                        <rect x="62" y="88" width="236" height="128" rx="8" fill="#f8fbff"/>
+                        <rect x="79" y="104" width="76" height="8" rx="4" fill="#8ca7f2"/>
+                        <rect x="79" y="123" width="112" height="7" rx="3" fill="#d5dff7"/>
+                        <rect x="79" y="140" width="78" height="7" rx="3" fill="#d5dff7"/>
+                        <rect x="79" y="165" width="94" height="29" rx="8" fill="#e3e9ff"/>
+                        <circle cx="246" cy="151" r="32" fill="#d9f4ed"/>
+                        <path d="M232 151l10 10 19-22" fill="none" stroke="#388a76" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M36 230h288l-15 16H51z" fill="#8199cf"/>
+                        <rect x="145" y="230" width="70" height="6" rx="3" fill="#c5d3f1"/>
+                        <circle cx="302" cy="199" r="13" fill="#ffc5a8"/>
+                    </svg>
+                </div>
+            </section>
+            <section id="about">
+                <div class="section-head">
+                    <div class="section-kicker">01 / PROFILE</div>
+                    <h2>About Me</h2>
+                </div>
+                <div class="card about-card">
+                    <p>Saya merupakan lulusan S1 Teknik Informatika Universitas Trunojoyo Madura dengan pengalaman profesional di bidang IT Helpdesk pada lingkungan operasional perkeretaapian.</p>
+                    <p>Saat ini, saya bekerja sebagai Staff IT Helpdesk di PT Reska Multi Usaha (KAI Services) dengan penempatan Divisi LRT Jabodebek. Saya berpengalaman dalam pengelolaan incident dan work order, analisis awal kendala IT, eskalasi kepada tim teknis terkait, monitoring penyelesaian tiket berdasarkan SLA, serta koordinasi dengan user dan vendor.</p>
+                    <p>Selain memiliki pengalaman di bidang IT Service Management, saya juga memiliki kemampuan dalam pengelolaan database menggunakan MySQL. Terbiasa menulis dan mengelola SQL Query, melakukan CRUD, menggabungkan tabel (JOIN), serta menggunakan query untuk pengambilan dan pengolahan data.</p>
+                    <p>Saya tertarik untuk terus mengembangkan kompetensi di bidang IT Service Management, IT Operations, dan Database Management.</p>
+                </div>
+                <div class="stats">
+                    <div class="stat">
+                        <strong>ITSM &amp; Ticket Handling</strong>
+                        <span>Incident, Work Order, dan SLA</span>
+                    </div>
+                    <div class="stat">
+                        <strong>SQL &amp; Database</strong>
+                        <span>Query dan pemeriksaan data</span>
+                    </div>
+                    <div class="stat">
+                        <strong>IT Operations</strong>
+                        <span>Koordinasi, eskalasi, dan aset IT</span>
+                    </div>
+                </div>
+            </section>
+            <section id="experience">
+                <div class="section-head">
+                    <div class="section-kicker">02 / CAREER</div>
+                    <h2>Experience</h2>
+                    <p class="section-intro">Pengalaman kerja dan magang yang membentuk pemahaman saya terhadap layanan IT, kebutuhan user, serta sistem informasi operasional.</p>
+                </div>
+                <div class="card"><div class="timeline">
+                    <article class="entry">
+                        <h3>Staff IT Helpdesk</h3>
+                        <div class="meta">PT Reska Multi Usaha (KAI Services) · November 2024 – Sekarang<br>Penempatan: Divisi LRT Jabodebek</div>
+                        <ul>
+                            <li>Menerima, mencatat, dan mengelola tiket gangguan melalui sistem Incident dan Work Order menggunakan BMC Helix ITSM serta aplikasi internal perusahaan.</li>
+                            <li>Menangani komunikasi layanan dan keluhan user melalui WhatsApp Helpdesk secara responsif dan profesional.</li>
+                            <li>Melakukan analisis awal terhadap kendala IT serta mengeskalasi tiket kepada tim terkait, seperti IT Support, Data Center Network & Security, dan Planning & Development.</li>
+                            <li>Memantau status dan progres penyelesaian tiket untuk memastikan pemenuhan Service Level Agreement (SLA).</li>
+                            <li>Berkoordinasi dengan user, tim internal, dan vendor dalam proses penanganan incident serta tindak lanjut penyelesaian kendala.</li>
+                            <li>Melakukan pengelolaan, monitoring, dan pelaporan inventaris aset IT sebagai bagian dari operasional Helpdesk.</li>
+                            <li>Memproses tiket yang dihasilkan dari monitoring operasional, termasuk melakukan verifikasi awal, eskalasi, dan pemantauan tindak lanjut sesuai alur yang ditetapkan.</li>    
+                            <li>Menyusun materi informasi dan publikasi internal terkait maintenance serta operasional layanan IT.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <h3>Magang IT Support</h3>
+                        <div class="meta">PT Kereta Api Indonesia (Persero) – Daop 7 Madiun · Agustus 2023 – Desember 2023</div>
+                        <ul>
+                            <li>Berpartisipasi dalam pengembangan aplikasi operasional berbasis PHP dan MySQL untuk mendukung kebutuhan internal perusahaan.</li>
+                            <li>Terlibat dalam pengembangan aplikasi Train Check untuk mendukung proses inspeksi gerbong kereta, pelaksanaan pemeriksaan rutin (daily check), serta monitoring kondisi fasilitas operasional.</li>
+                            <li>Berkontribusi dalam pengembangan Sistem Klinik Mediska Daop 7, yang mencakup fitur pendaftaran dan antrean pasien, poli, farmasi, administrasi, serta pencatatan layanan klinik.</li>
+                            <li>Melakukan pengujian fitur, identifikasi kendala, perbaikan, dan implementasi aplikasi sesuai kebutuhan operasional unit kerja.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <h3>Magang Web Development</h3>
+                        <div class="meta">Dinas Pendidikan dan Kebudayaan Mojokerto · Desember 2022 – Februari 2023</div>
+                        <ul>
+                            <li>Mengembangkan aplikasi web arsip surat (SIAS) menggunakan PHP dan MySQL untuk mendukung pengelolaan arsip surat secara terstruktur.</li>
+                            <li>Mengembangkan fungsionalitas backend serta mengelola alur data untuk mendukung proses penyimpanan, pengambilan, dan pengelolaan informasi surat.</li>
+                            <li>Mengelola dan mengorganisasi data arsip surat untuk menjaga keakuratan informasi serta memudahkan pencarian dan kebutuhan administrasi.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <h3>Magang Marketing &amp; Maintenance</h3>
+                        <div class="meta">PT Telkom Indonesia – STO Jombang · Oktober 2019 – November 2019</div>
+                        <ul>
+                            <li>Membuat materi promosi perusahaan, seperti brosur, pamflet, dan stiker untuk mendukung kegiatan pemasaran dan branding.</li>
+                            <li>Membantu kegiatan operasional divisi Maintenance melalui pencatatan data customer order dan laporan gangguan pelanggan.</li>
+                            <li>Mendukung pengelolaan layanan Helpdesk, termasuk pencatatan, pelacakan, dan pemantauan tindak lanjut keluhan serta order pelanggan.</li>
+                        </ul>
+                    </article>
+                    </div>
+                </div>
+            </section>
+            <section id="skills">
+                <div class="section-head">
+                    <div class="section-kicker">03 / EXPERTISE</div>
+                    <h2>Skills &amp; Tools</h2>
+                    <p class="section-intro">Kompetensi teknis dan keterampilan pendukung yang saya miliki dalam bidang IT Service Management, IT Operations, pengelolaan database, serta penggunaan berbagai tools teknologi informasi.</p>
+                </div>
+                <div class="skill-grid">
+                    <div class="card skill-card">
+                        <h3><span class="icon-box">◎</span> IT Service Management</h3>
+                        <p class="small-note">Pengelolaan layanan dan alur penanganan tiket.</p>
+                        <div class="tags">
+                            <span class="tag">BMC Helix ITSM</span>
+                            <span class="tag">Ticket Management</span>
+                            <span class="tag">SLA Monitoring</span>
+                            <span class="tag">Incident Analysis and Escalation</span>
+                        </div>
+                    </div>
+                    <div class="card skill-card">
+                        <h3><span class="icon-box">⌘</span> Database &amp; SQL</h3>
+                        <p class="small-note">Pengambilan, pemeriksaan, dan pengolahan data.</p>
+                        <div class="tags"><span class="tag mint">SQL</span>
+                            <span class="tag mint">MySQL</span>
+                            <span class="tag mint">SELECT</span>
+                            <span class="tag mint">JOIN</span>
+                            <span class="tag mint">WHERE</span>
+                            <span class="tag mint">GROUP BY</span>
+                            <span class="tag mint">Subquery</span>
+                        </div>
+                    </div>
+                    <div class="card skill-card">
+                        <h3><span class="icon-box">▣</span> IT Operational Skills</h3>
+                        <p class="small-note">Dukungan proses operasional dan koordinasi teknis.</p>
+                        <div class="tags">
+                            <span class="tag peach">IT Asset Monitoring</span>
+                            <span class="tag peach">Initial Problem Analysis</span>
+                            <span class="tag peach">Technical Coordination</span>
+                            <span class="tag peach">User Support</span>
+                            <span class="tag peach">Microsoft Excel</span>
+                            <span class="tag peach">Information Design</span>
+                            <span class="tag peach">Maintenance Announcement</span>
+                        </div>
+                    </div>
+                    <div class="card skill-card">
+                        <h3><span class="icon-box">✧</span> Professional Skills</h3>
+                        <p class="small-note">Keterampilan pendukung dalam bekerja dengan tim dan user.</p>
+                        <div class="tags">
+                            <span class="tag">Communication</span>
+                            <span class="tag">Analytical Thinking</span>
+                            <span class="tag">Problem Solving</span>
+                            <span class="tag">Teamwork</span>
+                            <span class="tag">Time Management</span>
+                            <span class="tag">Attention to Detail</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="work">
+                <div class="section-head">
+                    <div class="section-kicker">04 / SELECTED WORK</div>
+                    <h2>Featured Projects</h2>
+                    <p class="section-intro">Kumpulan proyek dan pengalaman teknis yang mencerminkan kemampuan saya dalam memahami sistem informasi, mengelola database, serta mendukung kebutuhan operasional di bidang teknologi informasi.</p>
+                </div>
+                <div class="project-grid">
+                    <article class="card project-card">
+                        <div class="project-type">DATABASE SKILL</div>
+                        <h3>SQL Query &amp; Data Retrieval</h3>
+                        <p>Menggunakan query SQL untuk mengambil dan memeriksa data berdasarkan kebutuhan, menggabungkan informasi dari beberapa tabel, serta membuat ringkasan data.</p>
+                        <pre class="code-sample"><span class="kw">SELECT</span> kategori, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> total_tiket
+                            <span class="kw">FROM</span> tickets
+                            <span class="kw">WHERE</span> status = <span class="str">'Resolved'</span>
+                            <span class="kw">GROUP BY</span> kategori
+                            <span class="kw">ORDER BY</span> total_tiket <span class="kw">DESC</span>;
+                        </pre>
+                        <div class="tags">
+                            <span class="tag mint">SQL</span>
+                            <span class="tag mint">Filtering</span>
+                            <span class="tag mint">Aggregation</span>
+                            <span class="tag mint">Data Analysis</span>
+                        </div>
+                        <p class="project-note">Contoh penerapan SQL Query menggunakan data simulasi untuk pengambilan dan pengolahan data.</p>
+                    </article>
+                    <article class="card project-card">
+                        <div class="project-type">DATABASE SKILL</div>
+                        <h3>Relasi Data dengan JOIN</h3>
+                        <p>Menggabungkan data dari tabel yang saling berhubungan agar informasi dapat ditampilkan dalam satu hasil query.</p>
+                        <pre class="code-sample"><span class="kw">SELECT</span>
+    t.ticket_id,
+    u.user_name,
+    t.status
+<span class="kw">FROM</span> tickets t
+<span class="kw">JOIN</span> users u
+    <span class="kw">ON</span> t.user_id = u.user_id;
+                        </pre>
+                        <div class="tags">
+                            <span class="tag mint">SQL JOIN</span>
+                            <span class="tag mint">Relational Database</span>
+                            <span class="tag mint">MySQL</span>
+                        </div>
+                        <p class="project-note">Ilustrasi penggunaan JOIN untuk menggabungkan data dari beberapa tabel dalam database.</p>
+                    </article>
+                    <article class="card project-card">
+                        <div class="project-type">WEB APPLICATION</div>
+                        <h3>Klinik Mediska</h3>
+                        <p>Sistem Klinik Mediska DAOP 7 yang mencakup pendaftaran dan antrean pasien, poli, farmasi, pengelolaan data administrasi, serta pencatatan layanan klinik.</p>
+                        <div class="project-gallery" aria-label="Pratinjau beberapa halaman aplikasi">
+                            <div class="project-shot login">
+                                <img src="images/mediska2.png" alt="Halaman login aplikasi" loading="lazy">
+                            </div>
+                            <div class="project-shot eoq">
+                                <img src="images/mediska3.png" alt="Halaman fitur aplikasi" loading="lazy">
+                            </div>
+                            <div class="project-shot dashboard">
+                                <img src="images/mediska1.png" alt="Dashboard aplikasi" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag mint">PHP</span>
+                            <span class="tag mint">MySQL</span>
+                        </div>
+                    </article>
+                    <article class="card project-card">
+                        <div class="project-type">WEB APPLICATION</div>
+                        <h3>Trainset Monitoring</h3>
+                        <p>Aplikasi Train Check untuk mendukung inspeksi sarana dan prasarana gerbong kereta, pelaksanaan daily check, dan monitoring kondisi fasilitas operasional.</p>
+                        <div class="project-gallery" aria-label="Pratinjau beberapa halaman aplikasi">
+                            <div class="project-shot login">
+                                <img src="images/sarana2.png" alt="Halaman login aplikasi" loading="lazy">
+                            </div>
+                            <div class="project-shot eoq">
+                                <img src="images/sarana3.png" alt="Halaman fitur aplikasi" loading="lazy">
+                            </div>
+                            <div class="project-shot dashboard">
+                                <img src="images/sarana1.png" alt="Dashboard aplikasi" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag mint">PHP</span>
+                            <span class="tag mint">MySQL</span>
+                        </div>
+                    </article>
+                    <article class="card project-card project-card--wide">
+                        <div class="project-type">DESIGN</div>
+                        <h3>IT Maintenance &amp; Information Design</h3>
+                        <p>Pembuatan materi komunikasi visual untuk menyampaikan informasi layanan IT, panduan teknis, serta pemberitahuan terkait operasional dan maintenance sistem kepada user.</p>
+                        <div class="project-gallery project-gallery--wide" aria-label="Galeri lima materi komunikasi visual IT">
+                            <div class="project-shot gallery-left"><img src="images/design4.jpeg" alt="Materi informasi IT 1" loading="lazy"></div>
+                            <div class="project-shot gallery-left-mid"><img src="images/design2.jpeg" alt="Materi informasi IT 2" loading="lazy"></div>
+                            <div class="project-shot gallery-center"><img src="images/design3.jpeg" alt="Materi informasi IT 3" loading="lazy"></div>
+                            <div class="project-shot gallery-right-mid"><img src="images/design5.jpeg" alt="Materi informasi IT 4" loading="lazy"></div>
+                            <div class="project-shot gallery-right"><img src="images/design1.jpeg" alt="Materi informasi IT 5" loading="lazy"></div>
+                        </div>
+                        <div class="tags">
+                            <span class="tag mint">Information Design</span>
+                            <span class="tag mint">IT Communication</span>
+                            <span class="tag mint">IT Operations</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <section id="education">
+                <div class="section-head">
+                    <div class="section-kicker">05 / EDUCATION</div>
+                    <h2>Education</h2>
+                </div>
+                <div class="card education">
+                    <div class="edu-icon">🎓</div>
+                    <div>
+                        <h3>S1 Teknik Informatika</h3>
+                        <div class="edu-meta">Universitas Trunojoyo Madura · 2020 – 2025</div>
+                        <p style="margin-top:12px">Mempelajari dasar-dasar teknologi informasi, sistem informasi, pemrograman, dan basis data.</p>
+                    </div>
+                </div>
+            </section>
+             <section id="contact">
+                <div class="contact">
+                    <div class="section-kicker">07 / CONTACT</div>
+                    <h2>Let's Connect!</h2>
+                    <p>Terima kasih telah mengunjungi portofolio saya. Saya terbuka untuk kesempatan dan kolaborasi di bidang IT Helpdesk, IT Service Desk, IT Operations, maupun Database.</p>
+                    <div class="contact-links">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=office.asfi@gmail.com&su=Portfolio%20Contact">✉ Email: office.asfi@gmail.com</a>
+                        <a href="https://www.linkedin.com/in/dwi-asfi-2aa92125b/">in LinkedIn: https://www.linkedin.com/in/ dwi-asfi-2aa92125b/</a>
+                        <a href="https://wa.me/6285692210058">☏ WhatsApp: +62 85692210058</a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer>© 2026 · Professional Portfolio</footer>
+    </body>
+</html>
